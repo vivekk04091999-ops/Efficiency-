@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Project Ayanokoji — Mind Training OS</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#18263b;--line:#293a53;--txt:#edf3fb;--muted:#9aacc3;--accent:#79b8ff;--good:#6ed6a1;--warn:#f4c66a;--bad:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#111d31);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px max(18px,calc((100vw - 1100px)/2));border-bottom:1px solid var(--line);background:#0c1524eF;position:sticky;top:0;z-index:4}
+h1{font-size:22px;margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px max(12px,calc((100vw - 1100px)/2));background:#0d1727;position:sticky;top:78px;z-index:3;border-bottom:1px solid var(--line)}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button.active,.btn.primary{background:#24476b;border-color:#477eae}
+main{max-width:1100px;margin:22px auto;padding:0 16px 60px}.tab{display:none}.tab.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:13px}
+.stat{font-size:28px;font-weight:750;margin-top:5px}.muted{color:var(--muted)}h2{font-size:19px;margin:0 0 13px}h3{font-size:15px;margin:0 0 9px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--txt);font:inherit}textarea{min-height:75px;resize:vertical}
+button:disabled{opacity:.4;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.pill{font-size:12px;color:var(--accent);background:#1a3049;padding:5px 9px;border-radius:99px;display:inline-block}
+.big{font-size:36px;font-weight:800;letter-spacing:2px;text-align:center;padding:20px}.question{font-size:22px;text-align:center;font-weight:700;margin:18px 0}.result{padding:10px;border-radius:9px;background:#142a27;color:var(--good);margin-top:10px}.hide{display:none!important}
+.progress{height:9px;background:#26354a;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){header{position:static}nav{top:0}.stat{font-size:24px}}
+</style></head><body>
+<header><h1>PROJECT AYANOKOJI <span class="pill">MIND TRAINING OS · v2</span></h1><p>Understand deeply. Retrieve independently. Think clearly. Measure what improves.</p></header>
+<nav id="nav">
+<button class="active" data-tab="home">Overview</button><button data-tab="learn">Deep Learning</button><button data-tab="train">Cognitive Gym</button><button data-tab="focus">Focus Lab</button><button data-tab="progress">Progress & Review</button><button data-tab="settings">Data & Settings</button>
+</nav>
+<main>
+<section id="home" class="tab active">
+<div class="card"><span class="pill">TODAY'S MISSION</span><h2 style="margin-top:10px">Train the process, not your self-image.</h2><p class="muted">Complete one deep-learning cycle, one short cognitive drill, and one honest review. Consistency is built by repeatable actions—not extreme sessions.</p><div class="actions"><button class="btn primary" onclick="showTab('learn')">Start learning</button><button class="btn" onclick="showTab('train')">Train my mind</button></div></div>
+<div class="grid">
+<div class="card"><div class="muted">Deep-learning sections</div><div class="stat" id="sSections">0</div></div>
+<div class="card"><div class="muted">Training days</div><div class="stat" id="sDays">0</div></div>
+<div class="card"><div class="muted">Cognitive drills</div><div class="stat" id="sDrills">0</div></div>
+<div class="card"><div class="muted">Reviews due</div><div class="stat" id="sDue">0</div></div></div>
+<div class="card"><h3>Today's minimum standard</h3><div id="todayChecklist"></div></div>
+<div class="card"><h3>12-month development path</h3><div class="progress"><span id="yearProgress"></span></div><p class="muted small" id="yearLabel">Month 1 of 12 · Build consistency and accurate baselines.</p></div>
+</section>
+<section id="learn" class="tab">
+<div class="card"><h2>Seven-stage deep-learning session</h2><p class="muted">Do not move forward because you finished reading. Move forward when you can retrieve, explain and apply.</p>
+<label>Subject</label><input id="subject" placeholder="e.g. RCC / Engineering Mathematics">
+<label>Topic / section</label><input id="topic" placeholder="e.g. Limit state design of beams">
+<label>Question this section must answer</label><textarea id="purpose" placeholder="What should I be able to answer after studying?"></textarea>
+<label>Context — what do I already know?</label><textarea id="context" placeholder="Connect this to prior knowledge or a real problem."></textarea>
+<label>Key answer (brief notes after reading)</label><textarea id="notes" placeholder="Capture only the essential structure."></textarea>
+<label>Closed-book explanation — explain from memory</label><textarea id="recall" placeholder="Close the book. Explain in plain language, from memory."></textarea>
+<label>Application — where would I use this?</label><textarea id="apply" placeholder="A design decision, site situation, numerical, or real-world use."></textarea>
+<label>Independent test / numerical problem</label><textarea id="testq" placeholder="Write the question you attempted."></textarea>
+<label>Your answer and working</label><textarea id="answer" placeholder="Show your reasoning, not just the final answer."></textarea>
+<div class="row"><div><label>Self-check</label><select id="check"><option value="independent">Correct independently</option><option value="hint">Partly correct / needed a hint</option><option value="failed">Could not explain or solve</option></select></div><div><label>Mastery (1–5)</label><select id="mastery"><option value="1">1 — Cannot explain yet</option><option value="2">2 — Major gaps</option><option value="3" selected>3 — Basic understanding</option><option value="4">4 — Explain and apply</option><option value="5">5 — Exam-ready and flexible</option></select></div></div>
+<label>What did I misunderstand?</label><textarea id="gaps" placeholder="Name the exact gap to fix next time."></textarea>
+<label>Time spent (minutes)</label><input id="minutes" type="number" min="1" value="30">
+<div class="actions"><button class="btn primary" onclick="saveLearning()">Save learning cycle & schedule reviews</button><button class="btn" onclick="clearLearning()">Clear</button></div><p class="muted small">Reviews are scheduled for +1, +3, +7, +14 and +30 days. At each review, retrieve first, then check.</p></div>
+</section>
+<section id="train" class="tab">
+<div class="card"><h2>Cognitive Gym</h2><p class="muted">Short practice for attention, working memory, mental calculation and reasoning. These drills are practice tasks—not clinical tests or IQ measurements.</p>
+<div class="grid">
+<div class="card"><h3>1 · Working memory</h3><p class="muted small">Remember a sequence, then reproduce it without looking.</p><label>Difficulty</label><select id="memLevel"><option value="3">Level 1 · 3 digits</option><option value="4" selected>Level 2 · 4 digits</option><option value="5">Level 3 · 5 digits</option><option value="6">Level 4 · 6 digits</option><option value="7">Level 5 · 7 digits</option><option value="8">Level 6 · 8 digits</option></select><button class="btn primary" onclick="startMemory()">Start sequence</button><div id="memArea" class="hide"><div class="big" id="memDisplay">----</div><label>Enter the sequence from memory</label><input id="memInput" inputmode="numeric" placeholder="Digits in order"><button class="btn" onclick="checkMemory()">Check answer</button><div id="memFeedback"></div></div></div>
+<div class="card"><h3>2 · Mental calculation</h3><p class="muted small">Solve accurately without a calculator. Difficulty adapts to your recent results.</p><label>Operation</label><select id="mathMode"><option value="mixed">Mixed</option><option value="add">Addition</option><option value="mul">Multiplication</option><option value="percent">Percentages</option></select><button class="btn primary" onclick="newMath()">New problem</button><div class="question" id="mathQ">Ready?</div><input id="mathAnswer" type="number" placeholder="Your answer"><button class="btn" onclick="checkMath()">Submit</button><div id="mathFeedback"></div></div>
+<div class="card"><h3>3 · Reasoning challenge</h3><p class="muted small">Identify a pattern and justify your answer.</p><button class="btn primary" onclick="newReason()">New challenge</button><div class="question" id="reasonQ">Press new challenge.</div><div id="reasonChoices"></div><div id="reasonFeedback"></div></div>
+<div class="card"><h3>4 · Attention reset</h3><p class="muted small">A brief controlled-attention drill. Count target symbols in the string.</p><button class="btn primary" onclick="newAttention()">Generate task</button><div class="question" id="attnQ">Find every letter A.</div><label>How many A's?</label><input id="attnAnswer" type="number" placeholder="Count"><button class="btn" onclick="checkAttention()">Check</button><div id="attnFeedback"></div></div>
+</div>
+<div class="card"><h3>Today's cognitive practice</h3><div id="drillSummary" class="muted">No drills recorded today.</div></div>
+</div>
+</section>
+<section id="focus" class="tab">
+<div class="card"><h2>Focus Lab</h2><p class="muted">Start below your current reliable limit, then increase gradually. A timer cannot measure attention by itself; log interruptions honestly.</p>
+<div class="row"><div><label>Focus duration (minutes)</label><select id="focusDuration"><option>15</option><option selected>25</option><option>30</option><option>40</option><option>50</option></select></div><div><label>Task for this block</label><input id="focusTask" placeholder="One specific task"></div></div>
+<div class="big" id="timer">25:00</div><div class="progress"><span id="timerBar"></span></div><div class="actions"><button class="btn primary" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn" onclick="resetTimer()">Reset</button></div>
+<div id="focusLog" class="hide"><label>Interruptions (number)</label><input id="interruptions" type="number" min="0" value="0"><label>Focus quality</label><select id="focusQuality"><option value="5">5 — Deep focus</option><option value="4">4 — Mostly focused</option><option value="3" selected>3 — Mixed</option><option value="2">2 — Frequent distraction</option><option value="1">1 — Could not focus</option></select><button class="btn primary" onclick="saveFocus()">Save focus block</button></div>
+</div>
+</section>
+<section id="progress" class="tab">
+<div class="card"><h2>Progress & spaced revision</h2><p class="muted">A mastery score is a self-report. Trust repeated closed-book performance and problem accuracy more than a single rating.</p><div class="grid"><div><div class="muted">Average mastery</div><div class="stat" id="avgMastery">—</div></div><div><div class="muted">Focus minutes</div><div class="stat" id="focusTotal">0</div></div><div><div class="muted">Independent checks</div><div class="stat" id="independentRate">—</div></div></div></div>
+<div class="card"><h3>Revision queue</h3><div id="reviews"></div></div><div class="card"><h3>Recent learning records</h3><div id="records"></div></div><div class="card"><h3>12-month development milestones</h3><div id="milestones"></div></div>
+</section>
+<section id="settings" class="tab">
+<div class="card"><h2>Data & settings</h2><p class="muted">Data is stored locally in this browser on this device. It does not automatically sync to another phone or computer. Export backups regularly.</p><div class="actions"><button class="btn primary" onclick="exportData()">Export backup (JSON)</button><label class="btn" style="display:inline-block">Import backup<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div><label>Reset all app data</label><button class="btn" onclick="wipeData()">Delete all local data</button></div>
+<div class="card"><h3>Training principles</h3><ul class="muted"><li>Do not increase difficulty after one lucky success; look for stable performance.</li><li>When accuracy falls, reduce one level and rebuild.</li><li>Take breaks. Sleep, exercise and recovery support learning.</li><li>Use real course questions to validate academic progress.</li><li>Never confuse app scores with intelligence or personal worth.</li></ul></div>
+</section>
+</main><footer>PROJECT AYANOKOJI · One honest rep at a time · Your data stays in this browser</footer>
+<script>
+const KEY='ayanokoji_mind_os_v2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"learning":[],"drills":[],"focus":[],"reviews":[],"created":""}');
+if(!db.created)db.created=new Date().toISOString();
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function day(d=new Date()){return d.toISOString().slice(0,10)}
+function showTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='progress')render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function saveLearning(){let v=id=>document.getElementById(id).value; if(!v('subject').trim()||!v('topic').trim()||!v('purpose').trim()||!v('recall').trim()){alert('Please enter subject, topic, learning question and closed-book explanation.');return}
+let entry={id:Date.now(),date:day(),subject:v('subject'),topic:v('topic'),purpose:v('purpose'),context:v('context'),notes:v('notes'),recall:v('recall'),apply:v('apply'),testq:v('testq'),answer:v('answer'),check:v('check'),mastery:+v('mastery'),gaps:v('gaps'),minutes:+v('minutes')||0};
+db.learning.unshift(entry);[1,3,7,14,30].forEach(n=>db.reviews.push({id:entry.id+'-'+n,learningId:entry.id,due:addDays(day(),n),done:false,interval:n}));persist();alert('Saved. Your retrieval reviews have been scheduled.')}
+function addDays(s,n){let d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return day(d)}
+function clearLearning(){document.querySelectorAll('#learn input,#learn textarea').forEach(x=>x.value='');document.getElementById('minutes').value=30;document.getElementById('mastery').value=3}
+let memorySeq='', mathAns=null, reasonAns=null, attnAns=0, timerSec=0,timerTotal=1500,timerId=null;
+function startMemory(){let n=+document.getElementById('memLevel').value;memorySeq=Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');let el=document.getElementById('memArea');el.classList.remove('hide');document.getElementById('memInput').value='';document.getElementById('memFeedback').textContent='';document.getElementById('memDisplay').textContent=memorySeq;setTimeout(()=>{document.getElementById('memDisplay').textContent='••••••••';},Math.max(1800,n*650))}
+function checkMemory(){let ok=document.getElementById('memInput').value.trim()===memorySeq;document.getElementById('memFeedback').innerHTML=ok?'<div class="result">Correct sequence.</div>':'<div class="result" style="color:var(--warn)">Not quite. Review the sequence: '+memorySeq+'</div>';logDrill('Working memory',ok,document.getElementById('memLevel').value)}
+function newMath(){let mode=document.getElementById('mathMode').value,level=1+Math.min(4,Math.floor(db.drills.filter(x=>x.type==='Mental calculation'&&x.ok).length/5));let a,b,q;let op=mode==='mixed'?['add','mul','percent'][Math.floor(Math.random()*3)]:mode;
+if(op==='add'){a=Math.floor(Math.random()*30*level)+10;b=Math.floor(Math.random()*25*level)+5;mathAns=a+b;q=`${a} + ${b} = ?`}
+if(op==='mul'){a=Math.floor(Math.random()*8*level)+2;b=Math.floor(Math.random()*9)+2;mathAns=a*b;q=`${a} × ${b} = ?`}
+if(op==='percent'){let p=[5,10,12,15,20,25,30,40,50][Math.floor(Math.random()*9)],base=[80,120,160,200,240,360,500][Math.floor(Math.random()*7)];mathAns=p*base/100;q=`${p}% of ${base} = ?`}
+document.getElementById('mathQ').textContent=q;document.getElementById('mathAnswer').value='';document.getElementById('mathFeedback').textContent=''}
+function checkMath(){if(mathAns===null)return;let ok=Number(document.getElementById('mathAnswer').value)===mathAns;document.getElementById('mathFeedback').innerHTML=ok?'<div class="result">Correct.</div>':'<div class="result" style="color:var(--warn)">Answer: '+mathAns+'</div>';logDrill('Mental calculation',ok,1);mathAns=null}
+const reasons=[{q:'2, 6, 12, 20, 30, ?',a:['36','40','42','44'],c:2,e:'Differences are +4, +6, +8, +10, then +12.'},{q:'3, 9, 27, 81, ?',a:['162','189','243','324'],c:2,e:'Each term is multiplied by 3.'},{q:'1, 1, 2, 3, 5, 8, ?',a:['11','12','13','15'],c:2,e:'Each term is the sum of the previous two.'},{q:'A project has 4 tasks. Each task depends on the previous one. Which task can start first?',a:['Task 4','Task 3','Task 1','None'],c:2,e:'Task 1 has no prerequisite in this chain.'}];
+function newReason(){let r=reasons[Math.floor(Math.random()*reasons.length)];reasonAns=r;document.getElementById('reasonQ').textContent=r.q;document.getElementById('reasonChoices').innerHTML=r.a.map((x,i)=>`<button class="btn" style="margin:4px" onclick="checkReason(${i})">${x}</button>`).join('');document.getElementById('reasonFeedback').textContent=''}
+function checkReason(i){let ok=i===reasonAns.c;document.getElementById('reasonFeedback').innerHTML=`<div class="result">${ok?'Correct.':'Not correct.'} ${reasonAns.e}</div>`;logDrill('Reasoning',ok,1);document.getElementById('reasonChoices').querySelectorAll('button').forEach(b=>b.disabled=true)}
+function newAttention(){let s=Array.from({length:55},()=> 'ABCD'.charAt(Math.floor(Math.random()*4))).join(' ');attnAns=(s.match(/A/g)||[]).length;document.getElementById('attnQ').textContent=s;document.getElementById('attnAnswer').value='';document.getElementById('attnFeedback').textContent=''}
+function checkAttention(){let ok=Number(document.getElementById('attnAnswer').value)===attnAns;document.getElementById('attnFeedback').innerHTML=`<div class="result">${ok?'Correct.':'There were '+attnAns+' A symbols.'}</div>`;logDrill('Attention',ok,1)}
+function logDrill(type,ok,level){db.drills.unshift({date:day(),type,ok,level:+level});persist()}
+function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;document.getElementById('timerStart').textContent='Resume';return}
+if(timerSec===0){timerTotal=+document.getElementById('focusDuration').value*60;timerSec=timerTotal}
+document.getElementById('timerStart').textContent='Pause';timerId=setInterval(()=>{timerSec--;document.getElementById('timer').textContent=Math.floor(timerSec/60)+':'+String(timerSec%60).padStart(2,'0');document.getElementById('timerBar').style.width=(100*(timerTotal-timerSec)/timerTotal)+'%';if(timerSec<=0){clearInterval(timerId);timerId=null;document.getElementById('timerStart').textContent='Completed';document.getElementById('focusLog').classList.remove('hide');}},1000)}
+function resetTimer(){clearInterval(timerId);timerId=null;timerSec=0;timerTotal=+document.getElementById('focusDuration').value*60;document.getElementById('timer').textContent=document.getElementById('focusDuration').value+':00';document.getElementById('timerBar').style.width='0%';document.getElementById('timerStart').textContent='Start';document.getElementById('focusLog').classList.add('hide')}
+function saveFocus(){db.focus.unshift({date:day(),task:document.getElementById('focusTask').value,minutes:timerTotal/60,interruptions:+document.getElementById('interruptions').value||0,quality:+document.getElementById('focusQuality').value});persist();resetTimer();alert('Focus block saved.')}
+function render(){let today=day(),learn=db.learning,dr=db.drills,due=db.reviews.filter(r=>!r.done&&r.due<=today);document.getElementById('sSections').textContent=learn.length;document.getElementById('sDays').textContent=new Set([...learn.map(x=>x.date),...dr.map(x=>x.date),...db.focus.map(x=>x.date)]).size;document.getElementById('sDrills').textContent=dr.length;document.getElementById('sDue').textContent=due.length;
+let doneToday=learn.some(x=>x.date===today),drillToday=dr.some(x=>x.date===today),focusToday=db.focus.some(x=>x.date===today);document.getElementById('todayChecklist').innerHTML=[['Deep-learning cycle',doneToday],['One cognitive drill',drillToday],['One focus block',focusToday]].map(x=>`<div class="item">${x[1]?'✓':'○'} ${x[0]} <span class="muted small">${x[1]?'Completed':'Not yet completed'}</span></div>`).join('');
+let start=new Date(db.created),months=Math.min(12,Math.max(1,Math.floor((Date.now()-start.getTime())/(30.4375*86400000))+1));document.getElementById('yearProgress').style.width=(months/12*100)+'%';document.getElementById('yearLabel').textContent=`Month ${months} of 12 · ${['Baseline and consistency','Attention control','Working-memory practice','Conceptual explanation','Mental calculation','Reasoning and problem solving','Academic integration','Timed problem solving','Retention and revision','Independent mastery','Exam simulation','Consolidation and reflection'][months-1]}.`;
+let avg=learn.length?(learn.reduce((a,x)=>a+x.mastery,0)/learn.length).toFixed(1):'—';document.getElementById('avgMastery').textContent=avg;document.getElementById('focusTotal').textContent=db.focus.reduce((a,x)=>a+x.minutes,0);let checks=learn.filter(x=>x.check==='independent').length;document.getElementById('independentRate').textContent=learn.length?Math.round(checks/learn.length*100)+'%':'—';
+document.getElementById('reviews').innerHTML=due.length?due.map(r=>{let l=learn.find(x=>x.id===r.learningId);return `<div class="item"><b>${l?.topic||'Learning review'}</b><div class="muted small">${l?.subject||''} · ${r.interval}-day retrieval</div><label>Closed-book recall completed?</label><button class="btn primary" onclick="completeReview('${r.id}')">Mark reviewed</button></div>`}).join(''):'<p class="muted">No reviews due. Keep learning and let the schedule build.</p>';
+document.getElementById('records').innerHTML=learn.slice(0,12).map(x=>`<div class="item"><b>${esc(x.topic)}</b> <span class="pill">${x.mastery}/5</span><div class="muted small">${esc(x.subject)} · ${x.date} · ${x.minutes} min · ${x.check}</div>${x.gaps?'<div class="small">Gap: '+esc(x.gaps)+'</div>':''}</div>`).join('')||'<p class="muted">No records yet.</p>';
+document.getElementById('milestones').innerHTML=['Build consistency and baseline','Train sustained attention','Strengthen working memory','Explain concepts from memory','Improve mental calculation','Develop structured reasoning','Apply skills to engineering study','Solve under time limits','Improve long-term retention','Demonstrate independent mastery','Complete exam simulations','Review evidence and set next-year goals'].map((x,i)=>`<div class="item"><b>Month ${i+1}</b> · ${x}</div>`).join('');
+document.getElementById('drillSummary').textContent=dr.filter(x=>x.date===today).length+' drills today · '+dr.filter(x=>x.date===today&&x.ok).length+' correct.'}
+function completeReview(id){let r=db.reviews.find(x=>x.id===id);if(r)r.done=true;persist()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ayanokoji-backup-'+day()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.learning||!x.reviews)throw Error();db=x;persist();alert('Backup imported.')}catch{alert('Invalid backup file.')}};r.readAsText(f)}
+function wipeData(){if(confirm('Permanently delete all locally saved Project Ayanokoji data? Export a backup first if needed.')){localStorage.removeItem(KEY);location.reload()}}
+render();resetTimer();
+</script></body></html>
